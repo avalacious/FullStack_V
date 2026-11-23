@@ -131,7 +131,8 @@ function outer() {
     inner();
 }
 outer();
-let count=0;
+function manageCounter() {
+    let count=0;
 function increament() {
     count++;
     console.log(count);
@@ -140,7 +141,9 @@ function decreament() {
     count--;
     console.log(count);
 }   
-
-increament();
-increament();
-decreament();
+return {increament, decreament};
+}
+let counterObj= manageCounter();
+counterObj.increament();
+counterObj.increament();
+counterObj.decreament();

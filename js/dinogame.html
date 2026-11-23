@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+ <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+        }
+        #game {
+            width: 600px;
+            height: 200px;
+            background-color: white;
+            border: 2px solid black;
+            margin: auto;
+            position: relative;
+            overflow: hidden;
+        }
+        #dino {
+            font-size: 35px;
+            position: absolute;
+            bottom: 0;
+            left: 50px;
+        }
+        #cactus {
+            font-size: 30px;
+            position: absolute;
+            bottom: 0;
+            left: 570px;
+        }
+        .jump {
+            animation: jump 0.6s;
+        }
+        @keyframes jump {
+            0% {
+                bottom: 0;
+            }
+            50% {
+                bottom: 100px;
+            }
+            100% {
+                bottom: 0;
+            }
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #555;
+        }
+    </style>
+<body>
+     <h1>Chrome Dino Game</h1>
+    <div id="game">
+        <div id="dino">🦖</div>
+        <div id="cactus">🌵</div>
+    </div>
+    <h2>Score: <span id="score">0</span></h2>
+    <button onclick="restartGame()">Restart Game</button>
+    <script src="dinogame.js"></script>
+
+</body>
+</html>
