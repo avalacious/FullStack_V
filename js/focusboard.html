@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FocusBoard</title>
+    <style>
+        :root {
+            --bg: #F8FAFC;
+            --card: white;
+            --text: #0F172A;
+            --input: #F1F5F9;
+            --border: #CBD5E1;
+            --blue: #2563EB;
+        }
+        .dark-theme {
+            --bg: #0B1120;
+            --card: #1E293B;
+            --text: white;
+            --input: #0F172A;
+            --border: #334155;
+            --blue: #3B82F6;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+        .app-container {
+            max-width: 650px;
+            margin: 40px auto;
+            padding: 24px;
+            background: var(--card);
+            border-radius: 14px;
+        }
+        .app-header, .task-form, .task-item, .app-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        h1 {
+            font-size: 24px;
+        }
+        input, select {
+            padding: 10px;
+            background: var(--input);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+        }
+        #task-input {
+            flex: 1;
+            min-width: 0;
+        }
+        button {
+            padding: 9px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .task-form button, .active {
+            background: var(--blue);
+            color: white;
+        }
+        #theme-toggle, .filter-btn {
+            background: var(--input);
+            color: var(--text);
+        }
+        .filter-bar {
+            display: flex;
+            gap: 8px;
+            margin: 20px 0;
+        }
+        .task-list {
+            list-style: none;
+            padding: 0;
+        }
+        .task-item {
+            background: var(--input);
+            border: 1px solid var(--border);
+            border-left: 4px solid;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+        }
+        .task-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            min-width: 0;
+        }
+        .task-text {
+            overflow-wrap: anywhere;
+            cursor: pointer;
+        }
+        .priority-high {
+            border-left-color: #EF4444;
+        }
+        .priority-medium {
+            border-left-color: #F59E0B;
+        }
+        .priority-low {
+            border-left-color: #10B981;
+        }
+        .priority-badge {
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .completed {
+            opacity: 0.6;
+            text-decoration: line-through;
+        }
+        .delete-btn {
+            background: transparent;
+            color: red;
+        }
+        .app-footer {
+            border-top: 1px solid var(--border);
+            padding-top: 15px;
+        }
+        @media (max-width: 500px) {
+            .app-container {
+                margin: 15px;
+                padding: 18px;
+            }
+            .task-form {
+                flex-direction: column;
+            }
+            .task-form input,
+            .task-form select,
+            .task-form button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>FocusBoard</h1>
+            <button id="theme-toggle">🌙 Dark Mode</button>
+        </header>
+        <form id="task-form" class="task-form">
+            <input type="text" id="task-input"
+                placeholder="What needs to be done?" required>
+            <select id="priority-select">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+            </select>
+            <button type="submit">Add Task</button>
+        </form>
+        <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+        <ul id="task-list" class="task-list"></ul>
+        <footer class="app-footer">
+            <span id="task-counter">0 tasks remaining</span>
+            <button id="clear-completed">Clear Completed</button>
+        </footer>
+    </div>
+    <script src="focusboard.js"></script>
+</body>
+</html>
